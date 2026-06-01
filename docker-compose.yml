@@ -1,0 +1,113 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: agency-banking-mysql
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-ddin}
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:-}
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: agency-banking-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  identity-service:
+    build:
+      context: .
+      dockerfile: identity-service/Dockerfile
+    container_name: agency-banking-identity
+    env_file: ./identity-service/.env
+    environment:
+      DB_HOST: mysql
+      REDIS_HOST: redis
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "4004:4004"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  account-service:
+    build:
+      context: .
+      dockerfile: account-service/Dockerfile
+    container_name: agency-banking-account
+    env_file: ./account-service/.env
+    environment:
+      DB_HOST: mysql
+      REDIS_HOST: redis
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "4002:4002"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  agency-service:
+    build:
+      context: .
+      dockerfile: agency-service/Dockerfile
+    container_name: agency-banking-agency
+    env_file: ./agency-service/.env
+    environment:
+      DB_HOST: mysql
+      REDIS_HOST: redis
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "4001:4001"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    container_name: agency-banking-gateway
+    env_file: ./api-gateway/.env
+    environment:
+      REDIS_HOST: redis
+      REDIS_URL: redis://redis:6379
+      IDENTITY_SERVICE_URL: http://identity-service:4004
+      ACCOUNT_SERVICE_URL: http://account-service:4002
+      AGENCY_SERVICE_URL: http://agency-service:4001
+    ports:
+      - "4000:4000"
+    depends_on:
+      - identity-service
+      - account-service
+      - agency-service
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  redis_data:
