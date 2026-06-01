@@ -4,7 +4,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run --reporter=verbose",
     "start": "node src/server.js",
     "dev": "nodemon src/server.js"
   },
@@ -30,6 +30,8 @@
     "xml2js": "^0.6.2"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10"
+    "nodemon": "^3.1.10",
+    "vitest": "^2.0.0",
+    "supertest": "^7.0.0"
   }
 }
