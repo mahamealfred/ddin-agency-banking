@@ -8,7 +8,6 @@ import { RateLimiterRedis } from "rate-limiter-flexible";
 import errorHandler from "./middleware/errorHandler.js";
 import routes from "./routes/banking-routes.js";
 import reportRoutes from "./routes/report-routes.js";
-import senderIdRoutes from "./routes/senderId.js";
 import { i18nManager, sharedConfig, loggerConfig } from "@moola/shared";
 import { initializeScheduledJobs } from "./jobs/reportScheduler.js";
 import swaggerUi from "swagger-ui-express";
@@ -93,7 +92,6 @@ app.get('/openapi.json', (req, res) => {
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app.use("/api/agency", routes);
-app.use("/api/agency/sender-ids", senderIdRoutes);
 app.use("/api/reports", reportRoutes);
 
 app.use(errorHandler);
