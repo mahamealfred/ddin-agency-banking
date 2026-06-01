@@ -3,9 +3,7 @@ import { getCustomerDetails, getEcoBankAccountBalance, validateExpressCashToken,
 import { executeBillerPayment, executeBillPaymentEcoBank, getAllAgentTransactions, getBillerDetails, getBillerList, getBillers, getBillPaymentFee, getEcobankAirtimeBillers, getTransactionsById, validateBillEcobank, validateBiller } from "../controllers/payment-controller.js";
 import { executeEcoCashIn, executeEcoCashOut, executeEcoCashOutExpressCashToken, openAccount } from "../controllers/banking-controller.js";
 import { loadTariffs } from "../utils/loadTariffs.js";
-import { ddinPindoBulkSmsPaymentForCorporate, ddinPindoSingleSmsPaymentForCorporate } from "../controllers/smsController.js";
 import { advancedTransactionLimiter } from "../middleware/advancedTransactionLimiter.js";
-import { advancedTransactionLimiterforSMS } from "../middleware/advancedTransactionLimiterforSMS.js";
 
 const router = express.Router();
 
@@ -21,9 +19,6 @@ router.post("/thirdpartyagency/services/execute/redeemtoken", executeEcoCashOutE
 
 router.post("/thirdpartyagency/services/validate/biller", validateBiller);
 router.post("/thirdpartyagency/services/execute/bill-payment", advancedTransactionLimiter(), executeBillerPayment);
-
-router.post("/thirdpartyagency/services/execute/bulk-sms", advancedTransactionLimiterforSMS(), ddinPindoBulkSmsPaymentForCorporate);
-router.post("/thirdpartyagency/services/execute/single-sms", advancedTransactionLimiterforSMS(), ddinPindoSingleSmsPaymentForCorporate);
 
 router.post("/eco/services/validate/biller", validateBillEcobank);
 router.post("/eco/services/biller-details", getBillerDetails);
