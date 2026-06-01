@@ -1,0 +1,108 @@
+{
+  "common": {
+    "success": "Success",
+    "error": "Error occurred",
+    "invalid_request": "Invalid request",
+    "unauthorized": "Unauthorized access",
+    "forbidden": "Access forbidden",
+    "not_found": "Resource not found",
+    "server_error": "Internal server error",
+    "validation_error": "Validation error",
+    "required_field": "This field is required",
+    "invalid_format": "Invalid format",
+    "processing_error": "An unexpected error occurred while processing"
+  },
+  "authentication": {
+    "login_success": "Login successful",
+    "login_failed": "Login failed",
+    "logout_success": "Logout successful",
+    "token_expired": "Token expired",
+    "invalid_credentials": "Invalid username or password",
+    "account_locked": "Account is locked",
+    "password_reset_sent": "Password reset email sent",
+    "password_changed": "Password changed successfully",
+    "invalid_token": "Invalid or expired token",
+    "failed": "Authentication failed",
+    "token_generation_failed": "Failed to generate access token",
+    "token_required": "A token is required for authentication",
+    "required": "Authentication required"
+  },
+  "account": {
+    "account_created": "Account created successfully",
+    "account_updated": "Account updated successfully",
+    "account_deleted": "Account deleted successfully",
+    "insufficient_balance": "Insufficient account balance",
+    "transaction_success": "Transaction completed successfully",
+    "transaction_failed": "Transaction failed",
+    "invalid_amount": "Invalid amount",
+    "account_not_found": "Account not found"
+  },
+  "banking": {
+    "deposit_success": "Deposit successful",
+    "withdrawal_success": "Withdrawal successful",
+    "transfer_success": "Transfer successful",
+    "payment_success": "Payment successful",
+    "bill_payment_success": "Bill payment successful",
+    "airtime_purchase_success": "Airtime purchase successful",
+    "account_opened_successfully": "Account opened successfully",
+    "account_opening_failed": "Account opening failed",
+    "account_not_found": "Account not found",
+    "invalid_payment_request": "Invalid payment request",
+    "invalid_transaction_password": "Invalid transaction password",
+    "blocked_transaction_password": "Transaction password is blocked",
+    "unexpected_response": "Unexpected server response",
+    "ecocash_in_error": "EcoCash deposit error",
+    "ecocash_out_error": "EcoCash withdrawal error",
+    "balance_retrieved_successfully": "Account balance retrieved successfully",
+    "balance_retrieval_failed": "Failed to retrieve account balance",
+    "identity_validation_successful": "Identity validation successful",
+    "customer_details_retrieved": "Customer details retrieved successfully",
+    "invalid_payment_response": "Invalid response from payment service",
+    "commission_request_processed": "Your commission request has been successfully processed and is pending approval",
+    "transfer_to_agent_float_failed": "Failed to transfer amount to agent float account",
+    "topup_successful": "Account top-up successful"
+  },
+  "billing": {
+    "biller_not_found": "Biller not found",
+    "details_validated_successfully": "Details validated successfully",
+    "transaction_unavailable": "Transaction unavailable at this time",
+    "customer_not_found": "Customer not found",
+    "payment_validated_successfully": "Bill payment validated successfully",
+    "payment_validation_failed": "Payment validation failed"
+  },
+  "validation": {
+    "email_invalid": "Invalid email address",
+    "phone_invalid": "Invalid phone number",
+    "password_weak": "Password is too weak",
+    "amount_invalid": "Invalid amount",
+    "required_fields_missing": "Required fields are missing",
+    "missing_required_fields": "Missing required fields",
+    "missing_credentials": "Username and password are required",
+    "missing_deposit_fields": "Missing required deposit fields",
+    "missing_withdraw_fields": "Missing required withdrawal fields",
+    "missing_id_number": "ID number is required",
+    "missing_cash_token_amount": "Cash token and amount are required",
+    "failed": "Validation failed",
+    "missing_biller_fields": "Missing required fields: billerCode, productCode, or customerId",
+    "invalid_request": "The request contains invalid data. Please check your input and try again",
+    "invalid_payment_data": "Unable to process payment. Please verify your payment details and try again",
+    "invalid_customer_details": "The customer details provided are invalid. Please check the information and try again",
+    "invalid_biller_information": "The biller information is invalid. Please verify the biller code and product code",
+    "amount_required": "Valid amount is required",
+    "minimum_amount_5000": "The minimum withdraw amount is 5,000 RWF",
+    "missing_form_fields": "Missing required form fields"
+  },
+  "data_collection": {
+    "forms_retrieved_successfully": "Forms retrieved successfully",
+    "form_submitted_successfully": "Form submitted successfully",
+    "invalid_form_data": "Invalid form data provided",
+    "authentication_failed": "Authentication failed - invalid API key",
+    "forms_not_found": "Forms not found",
+    "service_unavailable": "Data collection service is temporarily unavailable"
+  }
+    ,
+    "urubutopay": {
+      "auth_success": "Authentication successful",
+      "auth_failed": "Authentication failed"
+    }
+}
